@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dream Visualizer: A premium psychological storytelling engine that maps and visualizes your subconscious mind using Three.js, D3.js, and GSAP.">
+    <title>Dream Visualizer — The Subconscious Intelligence Engine</title>
+    
+    <!-- Immersive Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="loading">
+
+    <!-- Deep Ambient and Particle Canvas Backgrounds -->
+    <div id="ambient-overlay"></div>
+    <div id="canvas-container">
+        <canvas id="bg-canvas"></canvas>
+    </div>
+
+    <!-- Spatial HUD Headers -->
+    <header class="hud-header">
+        <div class="hud-brand">
+            <h1 class="glow-text">Dream Visualizer</h1>
+            <span class="hud-divider"></span>
+            <span class="hud-subtitle">Subconscious Intelligence Engine</span>
+        </div>
+        <div class="hud-status">
+            <span class="status-dot pulsing"></span>
+            <span class="status-text" id="hud-status-indicator">Awaiting Subconscious Signals</span>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE SCREENS OVERLAY -->
+    <main id="app-container">
+
+        <!-- SCREEN 1: DREAM ENTRY PORTAL -->
+        <section id="screen-portal" class="screen active">
+            <div class="portal-content">
+                <div class="title-container">
+                    <span class="pre-title">Transcend Your Conscious Boundaries</span>
+                    <h2 class="hero-title">Map the Subconscious</h2>
+                    <p class="hero-desc">Translate the raw images of your sleeping mind into interactive visual constructs, celestial constellations, and psychological insights.</p>
+                </div>
+
+                <div class="portal-input-wrapper">
+                    <div class="textarea-glow-border">
+                        <textarea id="dream-input" placeholder="Recall your descent... (e.g., I was flying above a sprawling neon city while a giant, hollow moon watched me in absolute silence...)"></textarea>
+                    </div>
+                    
+                    <button id="btn-submit-dream" class="portal-btn">
+                        <span class="btn-text">Initiate Descent</span>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="suggestion-panel">
+                    <span class="suggestion-title">Subconscious Fragments:</span>
+                    <div class="suggestions-container">
+                        <button class="tag-suggestion" data-text="I was flying above a neon city while a giant hollow moon watched me in silence.">Flight over City</button>
+                        <button class="tag-suggestion" data-text="Lost in a massive, ancient library where doors led to ocean waves and stardust clocks.">Infinite Library</button>
+                        <button class="tag-suggestion" data-text="Chased by a shifting shadow through a deep forest, escaping into a warm creative sunrise.">Shadow & Forest</button>
+                        <button class="tag-suggestion" data-text="Swimming in deep glowing water under a sky of falling glass, feeling total peace.">Liquid Galaxy</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: DREAM ANALYSIS ENGINE -->
+        <section id="screen-analysis" class="screen">
+            <div class="loading-state" id="analysis-loader">
+                <div class="spinner-core"></div>
+                <h3 class="loading-title">Deconstructing Synaptic Pathways</h3>
+                <p class="loading-subtitle">Decrypting emotional resonance, mapping archetypal constructs, and extracting recurring symbols...</p>
+            </div>
+
+            <div class="analysis-grid" style="display: none;">
+                <div class="analysis-left">
+                    <span class="hud-tag">Resonance Map</span>
+                    <h2 class="section-title">Neural Constellation</h2>
+                    <p class="section-desc">Your subconscious energy represented as electric synapses. Tap elements to trace psychological weight.</p>
+                    
+                    <div class="constellation-hud">
+                        <div class="hud-data-item">
+                            <span class="label">Dominant Tone</span>
+                            <span class="value" id="analysis-dominant-tone">—</span>
+                        </div>
+                        <div class="hud-data-item">
+                            <span class="label">Archetype Shift</span>
+                            <span class="value" id="analysis-archetype-shift">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-right">
+                    <span class="hud-tag">Emotional Gravity</span>
+                    <h2 class="section-title">Primary Frequencies</h2>
+                    
+                    <!-- Dynamic Glowing Rings for Emotions -->
+                    <div class="emotions-radial-container">
+                        <div class="radial-gauge" data-emotion="joy">
+                            <svg class="gauge-ring" viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="fg" cx="50" cy="50" r="40" id="gauge-joy-path"></circle>
+                            </svg>
+                            <div class="gauge-content">
+                                <span class="percent" id="gauge-joy-val">0%</span>
+                                <span class="label">Joy</span>
+                            </div>
+                        </div>
+
+                        <div class="radial-gauge" data-emotion="fear">
+                            <svg class="gauge-ring" viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="fg" cx="50" cy="50" r="40" id="gauge-fear-path"></circle>
+                            </svg>
+                            <div class="gauge-content">
+                                <span class="percent" id="gauge-fear-val">0%</span>
+                                <span class="label">Fear</span>
+                            </div>
+                        </div>
+
+                        <div class="radial-gauge" data-emotion="curiosity">
+                            <svg class="gauge-ring" viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="fg" cx="50" cy="50" r="40" id="gauge-curiosity-path"></circle>
+                            </svg>
+                            <div class="gauge-content">
+                                <span class="percent" id="gauge-curiosity-val">0%</span>
+                                <span class="label">Curiosity</span>
+                            </div>
+                        </div>
+
+                        <div class="radial-gauge" data-emotion="confusion">
+                            <svg class="gauge-ring" viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="fg" cx="50" cy="50" r="40" id="gauge-confusion-path"></circle>
+                            </svg>
+                            <div class="gauge-content">
+                                <span class="percent" id="gauge-confusion-val">0%</span>
+                                <span class="label">Confusion</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-btn-wrapper">
+                        <button class="portal-btn btn-next-screen">
+                            <span class="btn-text">Step Into the Dream Universe</span>
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: DREAM UNIVERSE (THREE.JS) -->
+        <section id="screen-universe" class="screen">
+            <div class="universe-overlay-hud">
+                <div class="hud-top-left">
+                    <span class="hud-tag">Active Simulation</span>
+                    <h2 class="hud-title">Dream Universe</h2>
+                    <p class="hud-desc">Spatial mapping of your subconscious landscape. Use your cursor to steer through the stardust clouds.</p>
+                </div>
+                
+                <div class="hud-spatial-legend">
+                    <div class="legend-item"><span class="legend-dot teal"></span>Floating Moon</div>
+                    <div class="legend-item"><span class="legend-dot gold"></span>Ethereal Islands</div>
+                    <div class="legend-item"><span class="legend-dot cyan"></span>Stardust Particles</div>
+                </div>
+
+                <div class="hud-instructions">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="inst-icon">
+                        <path d="M15 3h6v6"></path>
+                        <path d="M9 21H3v-6"></path>
+                        <path d="M21 3l-7 7"></path>
+                        <path d="M3 21l7-7"></path>
+                    </svg>
+                    <span>Drag to rotate space • Hover entities to identify archetypal energy</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: DREAM SYMBOL NETWORK (D3.JS) -->
+        <section id="screen-network" class="screen">
+            <div class="network-overlay-hud">
+                <div class="hud-top-left">
+                    <span class="hud-tag">Synaptic Association</span>
+                    <h2 class="hud-title">Dream Symbol Network</h2>
+                    <p class="hud-desc">Interactive psychological pathways. Tap nodes to unlock Jungian interpretations and subconscious links.</p>
+                </div>
+
+                <!-- Custom D3 Vector Canvas Container -->
+                <div id="d3-graph-container"></div>
+
+                <!-- Floating Symbol Detail Box (Glassmorphic) -->
+                <div id="symbol-detail-card" class="glass-card" style="opacity: 0; pointer-events: none;">
+                    <div class="card-glow"></div>
+                    <span class="card-tag">Psychological Interpretation</span>
+                    <h3 class="card-symbol-title" id="detail-symbol-name">Flight</h3>
+                    <div class="association-arrow">
+                        <span id="detail-symbol-trigger">Flight</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                        <span id="detail-symbol-meaning" class="meaning-highlight">Freedom</span>
+                    </div>
+                    <p class="card-symbol-desc" id="detail-symbol-interpretation">Flight represents a desire for liberation, rising above daily boundaries, or feeling a sense of absolute empowerment.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 5: EMOTION GALAXY (THREE.JS) -->
+        <section id="screen-galaxy" class="screen">
+            <div class="galaxy-overlay-hud">
+                <div class="hud-top-left">
+                    <span class="hud-tag">Atmospheric Systems</span>
+                    <h2 class="hud-title">Emotion Galaxy</h2>
+                    <p class="hud-desc">Emotions rendered as planets with distinctive gravity, orbits, and energy rings. Tap a planetary core to navigate.</p>
+                </div>
+
+                <!-- Planet Information Readout -->
+                <div id="planet-hud-card" class="glass-card">
+                    <div class="card-glow"></div>
+                    <span class="card-tag" id="planet-tag">Select a planet</span>
+                    <h3 class="planet-title" id="planet-name">Core Consciousness</h3>
+                    <p class="planet-desc" id="planet-description">Click on any emotion planet in the galaxy to approach it. Analyze its frequency and psychological density in the dreamscape.</p>
+                    <div class="planet-stats" id="planet-stats-grid" style="display: none;">
+                        <div class="stat-entry">
+                            <span class="lbl">Atmospheric Density</span>
+                            <span class="val" id="planet-stat-density">0%</span>
+                        </div>
+                        <div class="stat-entry">
+                            <span class="lbl">Stellar Velocity</span>
+                            <span class="val" id="planet-stat-velocity">High</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 6: DREAM TIMELINE -->
+        <section id="screen-timeline" class="screen">
+            <div class="timeline-hud">
+                <span class="hud-tag">Chronological Flow</span>
+                <h2 class="hud-title">The Subconscious Journey</h2>
+                <p class="hud-desc">Journey step-by-step through the core stages of your narrative arc: Beginning, Middle, and End.</p>
+            </div>
+
+            <div class="timeline-slider-container">
+                <!-- Timeline checkpoints -->
+                <div class="timeline-track">
+                    <div class="timeline-progress-bar" id="timeline-progress"></div>
+                    <button class="timeline-dot active" data-step="0">
+                        <span class="dot-core"></span>
+                        <span class="dot-label">Beginning</span>
+                    </button>
+                    <button class="timeline-dot" data-step="1">
+                        <span class="dot-core"></span>
+                        <span class="dot-label">Middle</span>
+                    </button>
+                    <button class="timeline-dot" data-step="2">
+                        <span class="dot-core"></span>
+                        <span class="dot-label">End</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Narrative Cards -->
+                <div class="narrative-carousel">
+                    <div class="narrative-card active" id="narrative-card-0">
+                        <span class="narrative-step-num">Stage I</span>
+                        <h3 class="narrative-step-title" id="narrative-title-0">The Initial Descent</h3>
+                        <p class="narrative-step-body" id="narrative-body-0">Your dream begins in a state of high emotional focus, establishing the core symbols and atmospheric mood.</p>
+                    </div>
+                    <div class="narrative-card" id="narrative-card-1">
+                        <span class="narrative-step-num">Stage II</span>
+                        <h3 class="narrative-step-title" id="narrative-title-1">The Subconscious Pivot</h3>
+                        <p class="narrative-step-body" id="narrative-body-1">A core transition occurs as the narrative introduces structural tension, shifts settings, or reveals hidden symbols.</p>
+                    </div>
+                    <div class="narrative-card" id="narrative-card-2">
+                        <span class="narrative-step-num">Stage III</span>
+                        <h3 class="narrative-step-title" id="narrative-title-2">The Synaptic Synthesis</h3>
+                        <p class="narrative-step-body" id="narrative-body-2">The experience reaches its resolution, cementing emotional anchors and releasing psychological symbols back into the deep mind.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-navigation">
+                    <button class="timeline-btn" id="btn-prev-timeline" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <span>Previous Stage</span>
+                    </button>
+                    <button class="timeline-btn" id="btn-next-timeline">
+                        <span>Next Stage</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 7: SUBCONSCIOUS INSIGHTS -->
+        <section id="screen-insights" class="screen">
+            <div class="insights-container">
+                <div class="insights-top">
+                    <span class="hud-tag">Psychological Synthesis</span>
+                    <h2 class="hero-title">Subconscious Insights</h2>
+                    <p class="insights-summary" id="insights-summary-text">Your dream strongly suggests an atmospheric balancing of exploratory desires and hidden emotional anxieties.</p>
+                </div>
+
+                <div class="insights-dashboard-flow">
+                    <!-- Archetype holographic card -->
+                    <div class="archetype-card-wrapper">
+                        <div class="archetype-card-glow"></div>
+                        <div class="archetype-card">
+                            <span class="arch-tag">Subconscious Archetype</span>
+                            <h3 class="arch-name" id="insights-archetype-name">The Visionary</h3>
+                            <div class="arch-visual-container">
+                                <div class="arch-neon-sphere"></div>
+                            </div>
+                            <p class="arch-desc" id="insights-archetype-desc">Driven by deep intuition, you seek to transcend physical boundaries and understand hidden layers of reality.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right columns of insights -->
+                    <div class="insights-stats-block">
+                        <div class="insight-stat-card glass-card">
+                            <div class="card-glow"></div>
+                            <span class="card-tag">Dream Mood Weather</span>
+                            <h3 class="stat-main-title" id="insights-weather-title">Creative Sunrise</h3>
+                            <p class="card-body-text" id="insights-weather-desc">Your mind shows bright intellectual sparks, combining curiosity with positive emotional patterns.</p>
+                        </div>
+
+                        <div class="insight-stat-card glass-card">
+                            <div class="card-glow"></div>
+                            <span class="card-tag">Lucid Awareness</span>
+                            <div class="lucid-gauge-wrapper">
+                                <svg class="lucid-ring" viewBox="0 0 100 100">
+                                    <circle class="bg" cx="50" cy="50" r="40"></circle>
+                                    <circle class="fg" cx="50" cy="50" r="40" id="lucid-ring-path"></circle>
+                                </svg>
+                                <span class="lucid-value" id="insights-lucid-val">0%</span>
+                            </div>
+                            <span class="lucid-label">Lucid Dream Probability</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insights-action-tray">
+                    <button class="portal-btn variant-glass" id="btn-open-encyclopedia">
+                        <span class="btn-text">Symbol Encyclopedia</span>
+                    </button>
+                    <button class="portal-btn" id="btn-save-pattern">
+                        <span class="btn-text">Log in Pattern Tracker</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FLOATING PROGRESS HUD / DOT NAVIGATION (BOTTOM) -->
+    <nav class="hud-nav" id="hud-nav-bar" style="opacity: 0; pointer-events: none;">
+        <div class="hud-nav-rail">
+            <button class="hud-nav-dot active" data-screen="0" title="Entry Portal">
+                <span class="nav-label">Entry</span>
+            </button>
+            <button class="hud-nav-dot" data-screen="1" title="Analysis Engine">
+                <span class="nav-label">Analysis</span>
+            </button>
+            <button class="hud-nav-dot" data-screen="2" title="Dream Universe">
+                <span class="nav-label">Universe</span>
+            </button>
+            <button class="hud-nav-dot" data-screen="3" title="Symbol Network">
+                <span class="nav-label">Symbols</span>
+            </button>
+            <button class="hud-nav-dot" data-screen="4" title="Emotion Galaxy">
+                <span class="nav-label">Galaxy</span>
+            </button>
+            <button class="hud-nav-dot" data-screen="5" title="Dream Timeline">
+                <span class="nav-label">Timeline</span>
+            </button>
+            <button class="hud-nav-dot" data-screen="6" title="Insights">
+                <span class="nav-label">Insights</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SIDE STEPPERS HUD (Floating Left / Right arrows for spatial flow) -->
+    <div id="side-stepper-left" class="side-stepper" style="opacity: 0; pointer-events: none;">
+        <button id="btn-ascend-stage" aria-label="Ascend Stage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+    </div>
+    
+    <div id="side-stepper-right" class="side-stepper" style="opacity: 0; pointer-events: none;">
+        <button id="btn-descend-stage" aria-label="Descend Stage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+    </div>
+
+    <!-- PERSISTENT OVERLAYS / MODALS -->
+    
+    <!-- 1. SYMBOL ENCYCLOPEDIA MODAL -->
+    <div id="encyclopedia-modal" class="modal-overlay">
+        <div class="modal-card glass-card">
+            <div class="card-glow"></div>
+            <div class="modal-header">
+                <h3 class="modal-title">Subconscious Encyclopedia</h3>
+                <button class="modal-close" id="btn-close-encyclopedia" aria-label="Close modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <p class="modal-subtitle">Browse recurring dream entities discovered in your psychic profiles.</p>
+            <div class="encyclopedia-body" id="encyclopedia-list">
+                <!-- Javascript populated dictionary -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. PATTERN TRACKER MODAL -->
+    <div id="pattern-tracker-modal" class="modal-overlay">
+        <div class="modal-card glass-card">
+            <div class="card-glow"></div>
+            <div class="modal-header">
+                <h3 class="modal-title">Subconscious Pattern Tracker</h3>
+                <button class="modal-close" id="btn-close-pattern" aria-label="Close modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <p class="modal-subtitle">Comparative timeline analyzing patterns across multiple logged dreams.</p>
+            <div class="pattern-body">
+                <div class="pattern-chart-wrapper" id="pattern-chart-container">
+                    <!-- Dynamic chart plotting historic entries -->
+                    <div class="pattern-empty-state" id="pattern-empty-msg">
+                        <p>No logged dreams found. Log your current dream to initiate pattern tracking.</p>
+                    </div>
+                </div>
+                <div class="historic-dreams-list" id="historic-dreams-container">
+                    <!-- Populated from localStorage -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXTERNAL LIBRARIES CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- CORE SCRIPTS -->
+    <script src="scripts/parser.js"></script>
+    <script src="scripts/network.js"></script>
+    <script src="scripts/visualizer3d.js"></script>
+    <script src="scripts/app.js"></script>
+
+</body>
+</html>
