@@ -68,6 +68,7 @@
                         <button class="tag-suggestion" data-text="Lost in a massive, ancient library where doors led to ocean waves and stardust clocks.">Infinite Library</button>
                         <button class="tag-suggestion" data-text="Chased by a shifting shadow through a deep forest, escaping into a warm creative sunrise.">Shadow & Forest</button>
                         <button class="tag-suggestion" data-text="Swimming in deep glowing water under a sky of falling glass, feeling total peace.">Liquid Galaxy</button>
+                        <button class="tag-suggestion variant-journal" id="btn-open-journal-portal" style="border-color: var(--color-border-active); color: var(--color-teal-bright);">Open Subconscious Journal</button>
                     </div>
                 </div>
             </div>
@@ -138,14 +139,36 @@
                             </div>
                         </div>
 
-                        <div class="radial-gauge" data-emotion="confusion">
+                        <div class="radial-gauge" data-emotion="sadness">
                             <svg class="gauge-ring" viewBox="0 0 100 100">
                                 <circle class="bg" cx="50" cy="50" r="40"></circle>
-                                <circle class="fg" cx="50" cy="50" r="40" id="gauge-confusion-path"></circle>
+                                <circle class="fg" cx="50" cy="50" r="40" id="gauge-sadness-path"></circle>
                             </svg>
                             <div class="gauge-content">
-                                <span class="percent" id="gauge-confusion-val">0%</span>
-                                <span class="label">Confusion</span>
+                                <span class="percent" id="gauge-sadness-val">0%</span>
+                                <span class="label">Sadness</span>
+                            </div>
+                        </div>
+
+                        <div class="radial-gauge" data-emotion="anxiety">
+                            <svg class="gauge-ring" viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="fg" cx="50" cy="50" r="40" id="gauge-anxiety-path"></circle>
+                            </svg>
+                            <div class="gauge-content">
+                                <span class="percent" id="gauge-anxiety-val">0%</span>
+                                <span class="label">Anxiety</span>
+                            </div>
+                        </div>
+
+                        <div class="radial-gauge" data-emotion="wonder">
+                            <svg class="gauge-ring" viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="fg" cx="50" cy="50" r="40" id="gauge-wonder-path"></circle>
+                            </svg>
+                            <div class="gauge-content">
+                                <span class="percent" id="gauge-wonder-val">0%</span>
+                                <span class="label">Wonder</span>
                             </div>
                         </div>
                     </div>
@@ -321,39 +344,91 @@
                 </div>
 
                 <div class="insights-dashboard-flow">
-                    <!-- Archetype holographic card -->
-                    <div class="archetype-card-wrapper">
-                        <div class="archetype-card-glow"></div>
-                        <div class="archetype-card">
-                            <span class="arch-tag">Subconscious Archetype</span>
-                            <h3 class="arch-name" id="insights-archetype-name">The Visionary</h3>
-                            <div class="arch-visual-container">
-                                <div class="arch-neon-sphere"></div>
+                    <!-- Left: Personality Matrix HUD Console -->
+                    <div class="personality-matrix-hud glass-card">
+                        <div class="card-glow"></div>
+                        <span class="card-tag">Psychological Matrix</span>
+                        <h3 class="matrix-title">Consciousness Profile</h3>
+                        <div class="matrix-list" id="personality-matrix-list">
+                            <!-- Explorer Row -->
+                            <div class="matrix-row active" data-personality="explorer">
+                                <div class="row-header">
+                                    <span class="personality-row-name">Explorer</span>
+                                    <span class="personality-row-percent" id="matrix-explorer-pct">0%</span>
+                                </div>
+                                <div class="progress-bar-wrapper">
+                                    <div class="progress-bar-fill" id="matrix-explorer-fill" style="background: #00ffca;"></div>
+                                </div>
                             </div>
-                            <p class="arch-desc" id="insights-archetype-desc">Driven by deep intuition, you seek to transcend physical boundaries and understand hidden layers of reality.</p>
+                            <!-- Visionary Row -->
+                            <div class="matrix-row" data-personality="visionary">
+                                <div class="row-header">
+                                    <span class="personality-row-name">Visionary</span>
+                                    <span class="personality-row-percent" id="matrix-visionary-pct">0%</span>
+                                </div>
+                                <div class="progress-bar-wrapper">
+                                    <div class="progress-bar-fill" id="matrix-visionary-fill" style="background: #00f2fe;"></div>
+                                </div>
+                            </div>
+                            <!-- Creator Row -->
+                            <div class="matrix-row" data-personality="creator">
+                                <div class="row-header">
+                                    <span class="personality-row-name">Creator</span>
+                                    <span class="personality-row-percent" id="matrix-creator-pct">0%</span>
+                                </div>
+                                <div class="progress-bar-wrapper">
+                                    <div class="progress-bar-fill" id="matrix-creator-fill" style="background: #ffbd39;"></div>
+                                </div>
+                            </div>
+                            <!-- Warrior Row -->
+                            <div class="matrix-row" data-personality="warrior">
+                                <div class="row-header">
+                                    <span class="personality-row-name">Warrior</span>
+                                    <span class="personality-row-percent" id="matrix-warrior-pct">0%</span>
+                                </div>
+                                <div class="progress-bar-wrapper">
+                                    <div class="progress-bar-fill" id="matrix-warrior-fill" style="background: #ff5e7e;"></div>
+                                </div>
+                            </div>
+                            <!-- Mystic Row -->
+                            <div class="matrix-row" data-personality="mystic">
+                                <div class="row-header">
+                                    <span class="personality-row-name">Mystic</span>
+                                    <span class="personality-row-percent" id="matrix-mystic-pct">0%</span>
+                                </div>
+                                <div class="progress-bar-wrapper">
+                                    <div class="progress-bar-fill" id="matrix-mystic-fill" style="background: #00ffca;"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Right columns of insights -->
-                    <div class="insights-stats-block">
-                        <div class="insight-stat-card glass-card">
-                            <div class="card-glow"></div>
-                            <span class="card-tag">Dream Mood Weather</span>
-                            <h3 class="stat-main-title" id="insights-weather-title">Creative Sunrise</h3>
-                            <p class="card-body-text" id="insights-weather-desc">Your mind shows bright intellectual sparks, combining curiosity with positive emotional patterns.</p>
-                        </div>
-
-                        <div class="insight-stat-card glass-card">
-                            <div class="card-glow"></div>
-                            <span class="card-tag">Lucid Awareness</span>
-                            <div class="lucid-gauge-wrapper">
-                                <svg class="lucid-ring" viewBox="0 0 100 100">
-                                    <circle class="bg" cx="50" cy="50" r="40"></circle>
-                                    <circle class="fg" cx="50" cy="50" r="40" id="lucid-ring-path"></circle>
-                                </svg>
-                                <span class="lucid-value" id="insights-lucid-val">0%</span>
+                    <!-- Right: Holographic Profile Card wrapper -->
+                    <div class="personality-card-wrapper">
+                        <div class="personality-card-glow" id="personality-glow-field"></div>
+                        <div class="personality-card" id="personality-profile-card" data-active-profile="visionary">
+                            <div class="profile-header-row">
+                                <span class="profile-card-tag" id="profile-card-motto">THE THIRD EYE</span>
+                                <span class="dominant-beacon-indicator" id="dominant-beacon" style="display: none;">Dominant Profile</span>
                             </div>
-                            <span class="lucid-label">Lucid Dream Probability</span>
+                            <h3 class="profile-card-name" id="profile-card-name">The Visionary</h3>
+                            
+                            <!-- Animated Holographic Core Visuals -->
+                            <div class="profile-visual-container">
+                                <div class="hologram-visual-field" id="profile-visual-element">
+                                    <div class="visual-core thirdeye"></div>
+                                </div>
+                            </div>
+
+                            <p class="profile-card-desc" id="profile-card-desc">Driven by spiritual intuition, you transcend normal conscious limits to observe cosmic cycles and tap into deep subconscious patterns.</p>
+                            
+                            <div class="profile-meta-row">
+                                <div class="traits-container" id="profile-card-traits">
+                                    <span class="trait-badge">Intuitive</span>
+                                    <span class="trait-badge">Empathetic</span>
+                                    <span class="trait-badge">Perceptive</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -364,6 +439,61 @@
                     </button>
                     <button class="portal-btn" id="btn-save-pattern">
                         <span class="btn-text">Log in Pattern Tracker</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 8: AI DREAM STORY GENERATOR -->
+        <section id="screen-story" class="screen">
+            <div class="story-container">
+                <div class="story-top">
+                    <span class="hud-tag">Narrative Adaptation</span>
+                    <h2 class="hero-title">Subconscious Stories</h2>
+                    <p class="story-summary">Your psychic signatures woven into four cinematic literary genres.</p>
+                </div>
+
+                <!-- Genre Tab Selectors -->
+                <div class="story-tabs-wrapper">
+                    <button class="story-tab active" data-genre="short">
+                        <span class="tab-glow"></span>
+                        <span class="tab-label">Introspective</span>
+                    </button>
+                    <button class="story-tab" data-genre="horror">
+                        <span class="tab-glow"></span>
+                        <span class="tab-label">Cosmic Horror</span>
+                    </button>
+                    <button class="story-tab" data-genre="fantasy">
+                        <span class="tab-glow"></span>
+                        <span class="tab-label">Mythic Fantasy</span>
+                    </button>
+                    <button class="story-tab" data-genre="scifi">
+                        <span class="tab-glow"></span>
+                        <span class="tab-label">Cyber Sci-Fi</span>
+                    </button>
+                </div>
+
+                <!-- Story Console Glass Card -->
+                <div class="story-console glass-card">
+                    <div class="card-glow"></div>
+                    <div class="story-header-row">
+                        <h3 class="story-genre-title" id="story-display-title">Introspective Tale</h3>
+                        <span class="story-meta-badge" id="story-meta-badge">Core Narrative</span>
+                    </div>
+                    <div class="story-body-wrapper">
+                        <div class="story-text-body" id="story-display-text"></div>
+                    </div>
+                    <div class="story-footer">
+                        <span class="story-footnote" id="story-display-footnote"></span>
+                    </div>
+                </div>
+
+                <div class="story-action-tray">
+                    <button class="portal-btn variant-glass" id="btn-copy-story">
+                        <span class="btn-text">Copy Narrative</span>
+                    </button>
+                    <button class="portal-btn" id="btn-regenerate-stories">
+                        <span class="btn-text">Recalibrate Matrix</span>
                     </button>
                 </div>
             </div>
@@ -394,6 +524,9 @@
             </button>
             <button class="hud-nav-dot" data-screen="6" title="Insights">
                 <span class="nav-label">Insights</span>
+            </button>
+            <button class="hud-nav-dot" data-screen="7" title="Story Generator">
+                <span class="nav-label">Stories</span>
             </button>
         </div>
     </nav>
@@ -437,12 +570,12 @@
         </div>
     </div>
 
-    <!-- 2. PATTERN TRACKER MODAL -->
+    <!-- 2. PATTERN TRACKER / DREAM JOURNAL MODAL -->
     <div id="pattern-tracker-modal" class="modal-overlay">
-        <div class="modal-card glass-card">
+        <div class="modal-card glass-card dream-journal-modal">
             <div class="card-glow"></div>
             <div class="modal-header">
-                <h3 class="modal-title">Subconscious Pattern Tracker</h3>
+                <h3 class="modal-title">Subconscious Dream Journal</h3>
                 <button class="modal-close" id="btn-close-pattern" aria-label="Close modal">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -450,12 +583,49 @@
                     </svg>
                 </button>
             </div>
-            <p class="modal-subtitle">Comparative timeline analyzing patterns across multiple logged dreams.</p>
+            <p class="modal-subtitle">Search, filter, and navigate your subconscious historical dream timeline.</p>
+            
+            <div class="journal-controls-wrapper">
+                <!-- Search box -->
+                <div class="journal-search-border">
+                    <input type="text" id="journal-search-input" placeholder="Search subconscious fragments... (e.g. forest, flight, city)">
+                </div>
+                
+                <!-- Filters block -->
+                <div class="journal-filters-row">
+                    <select id="journal-filter-emotion" class="journal-select">
+                        <option value="all">All Frequencies (Emotions)</option>
+                        <option value="joy">Joy</option>
+                        <option value="fear">Fear</option>
+                        <option value="curiosity">Curiosity</option>
+                        <option value="sadness">Sadness</option>
+                        <option value="anxiety">Anxiety</option>
+                        <option value="wonder">Wonder</option>
+                    </select>
+
+                    <select id="journal-filter-symbol" class="journal-select">
+                        <option value="all">All Subconscious Symbols</option>
+                        <option value="flight">Flight</option>
+                        <option value="moon">The Moon</option>
+                        <option value="city">Sprawling City</option>
+                        <option value="water">Deep Water</option>
+                        <option value="shadow">The Shadow</option>
+                        <option value="clock">Ticking Clock</option>
+                        <option value="door">The Portal</option>
+                        <option value="mirror">The Mirror</option>
+                        <option value="forest">Ancient Forest</option>
+                        <option value="fire">Sacred Fire</option>
+                        <option value="falling">The Fall</option>
+                        <option value="money">Treasure</option>
+                        <option value="death">Transcendence</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="pattern-body">
                 <div class="pattern-chart-wrapper" id="pattern-chart-container">
-                    <!-- Dynamic chart plotting historic entries -->
                     <div class="pattern-empty-state" id="pattern-empty-msg">
-                        <p>No logged dreams found. Log your current dream to initiate pattern tracking.</p>
+                        <p>No subconscious signals found matching the current search parameters.</p>
                     </div>
                 </div>
                 <div class="historic-dreams-list" id="historic-dreams-container">
@@ -474,6 +644,8 @@
     <!-- CORE SCRIPTS -->
     <script src="scripts/parser.js"></script>
     <script src="scripts/network.js"></script>
+    <script src="scripts/personality.js"></script>
+    <script src="scripts/story.js"></script>
     <script src="scripts/visualizer3d.js"></script>
     <script src="scripts/app.js"></script>
 

@@ -14,7 +14,8 @@ const DreamApp = {
         'screen-network',
         'screen-galaxy',
         'screen-timeline',
-        'screen-insights'
+        'screen-insights',
+        'screen-story'
     ],
     
     statusMessages: [
@@ -24,7 +25,8 @@ const DreamApp = {
         'Tracing Psychological Symbol Connections',
         'Navigating Emotion Planet Densities',
         'Replaying Chronological Mind Journey',
-        'Integrating Deep Subconscious Insights'
+        'Integrating Deep Subconscious Insights',
+        'Generating Cinematic Subconscious Stories'
     ],
     
     // Initializer
@@ -34,11 +36,59 @@ const DreamApp = {
             window.DreamVisualizer3D.init('bg-canvas');
         }
         
-        // 2. Bind DOM Event Listeners
+        // 2. Typewriter Placeholder Animation
+        this.typewriterPlaceholder();
+        
+        // 3. Bind DOM Event Listeners
         this.bindEvents();
         
-        // 3. Check for historic logs to pre-populate systems
+        // 4. Check for historic logs to pre-populate systems
         this.loadPatternTracker();
+    },
+    
+    // Looping typewriter placeholder animation
+    typewriterPlaceholder: function() {
+        const input = document.getElementById('dream-input');
+        if (!input) return;
+        
+        const phs = [
+            "Recall your descent... (e.g., I was flying above a sprawling neon city while a giant moon watched me...)",
+            "Map your deep mind... (e.g., Lost in a massive ancient library where doors led to liquid stardust clocks...)",
+            "Translate your dreams... (e.g., Chased by a shifting shadow through a deep forest, escaping into sunrise...)",
+            "Broadcast your subconscious... (e.g., Swimming in deep glowing water under a sky of falling glass...)"
+        ];
+        
+        let currentPhIndex = 0;
+        let currentCharIndex = 0;
+        let isDeleting = false;
+        let delay = 100;
+        
+        function tick() {
+            const currentStr = phs[currentPhIndex];
+            
+            if (isDeleting) {
+                input.setAttribute('placeholder', currentStr.substring(0, currentCharIndex - 1));
+                currentCharIndex--;
+                delay = 20; // speed up backspace deletion
+            } else {
+                input.setAttribute('placeholder', currentStr.substring(0, currentCharIndex + 1));
+                currentCharIndex++;
+                delay = 50; // typewriter typing speed
+            }
+            
+            if (!isDeleting && currentCharIndex === currentStr.length) {
+                isDeleting = true;
+                delay = 3500; // wait 3.5s before deleting
+            } else if (isDeleting && currentCharIndex === 0) {
+                isDeleting = false;
+                currentPhIndex = (currentPhIndex + 1) % phs.length;
+                delay = 500; // wait 0.5s before typing next suggestion
+            }
+            
+            setTimeout(tick, delay);
+        }
+        
+        setTimeout(tick, 1000); // start typing after 1s
     },
     
     // Bind click / key inputs
@@ -131,6 +181,62 @@ const DreamApp = {
                 }
             });
         });
+
+        // Screen 8 Story Genre Tabs click
+        document.querySelectorAll('.story-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const genre = this.getAttribute('data-genre');
+                self.switchStoryGenre(genre);
+            });
+        });
+        
+        // Copy Narrative button
+        document.getElementById('btn-copy-story').addEventListener('click', () => {
+            self.copyStoryToClipboard();
+        });
+        
+        // Recalibrate Matrix button
+        document.getElementById('btn-regenerate-stories').addEventListener('click', () => {
+            self.recalibrateStories();
+        });
+
+        // Screen 7 Personality Matrix rows click
+        document.querySelectorAll('.matrix-row').forEach(row => {
+            row.addEventListener('click', function() {
+                const personality = this.getAttribute('data-personality');
+                self.switchPersonalityProfile(personality, false);
+            });
+        });
+
+        // Search & Filter event bindings inside the Dream Journal modal
+        const searchInput = document.getElementById('journal-search-input');
+        const emotionSelect = document.getElementById('journal-filter-emotion');
+        const symbolSelect = document.getElementById('journal-filter-symbol');
+        
+        if (searchInput) {
+            searchInput.addEventListener('input', () => {
+                self.loadPatternTracker();
+            });
+        }
+        if (emotionSelect) {
+            emotionSelect.addEventListener('change', () => {
+                self.loadPatternTracker();
+            });
+        }
+        if (symbolSelect) {
+            symbolSelect.addEventListener('change', () => {
+                self.loadPatternTracker();
+            });
+        }
+        
+        // Open Journal from Screen 1 suggests
+        const openJournalBtn = document.getElementById('btn-open-journal-portal');
+        if (openJournalBtn) {
+            openJournalBtn.addEventListener('click', () => {
+                self.openModal('pattern-tracker-modal');
+                self.loadPatternTracker();
+            });
+        }
     },
     
     // Core submission processing
@@ -141,11 +247,16 @@ const DreamApp = {
         
         const self = this;
         
-        // Lock screen and transition to Analysis Loading view
+        // Lock screen and transition to Analysis view
         this.navigateTo(1);
         
         // Deconstruct text using subconscious parser algorithm
         this.parsedData = window.SubconsciousParser.parseDream(text);
+        
+        // Calculate subconscious personality matrix
+        if (window.DreamPersonalityEngine) {
+            this.personalityData = window.DreamPersonalityEngine.classifyPersonality(this.parsedData);
+        }
         
         // Simulate advanced neural processing (premium cinematic wait)
         setTimeout(() => {
@@ -177,7 +288,13 @@ const DreamApp = {
                     // E. Populate other DOM containers (timeline & insights)
                     self.populateRemainingScreens();
                     
-                    // F. Unlock immersive bottom Nav bar and chevrons HUD
+                    // Generate cinematic narrative stories
+                    if (window.DreamStoryGenerator) {
+                        self.storiesData = window.DreamStoryGenerator.generateStories(self.parsedData);
+                        self.switchStoryGenre('short');
+                    }
+                    
+                    // F. Unlock bottom Nav bar and chevrons HUD
                     gsap.to('#hud-nav-bar', { opacity: 1, pointerEvents: 'auto', duration: 0.6 });
                     gsap.to('.side-stepper', { opacity: 1, pointerEvents: 'auto', duration: 0.6 });
                 }
@@ -256,53 +373,21 @@ const DreamApp = {
         this.setTimelineStep(0);
         
         // 2. Screen 7 Insights
-        document.getElementById('insights-summary-text').innerText = this.parsedData.summary;
-        document.getElementById('insights-archetype-name').innerText = this.parsedData.archetype.name;
-        document.getElementById('insights-archetype-desc').innerText = this.parsedData.archetype.desc;
-        document.getElementById('insights-weather-title').innerText = this.parsedData.weather.title;
-        document.getElementById('insights-weather-desc').innerText = this.parsedData.weather.desc;
+        const summaryText = document.getElementById('insights-summary-text');
+        if (summaryText) {
+            summaryText.innerText = this.parsedData.summary;
+        }
         
-        // Lucid Awareness circular dial
-        const lRadius = 40;
-        const lCircumference = 2 * Math.PI * lRadius;
-        const lVal = this.parsedData.lucidProbability;
-        const lOffset = lCircumference - (lVal / 100) * lCircumference;
-        
-        const lucidPath = document.getElementById('lucid-ring-path');
-        const lucidValText = document.getElementById('insights-lucid-val');
-        
-        if (lucidPath && lucidValText) {
-            gsap.to(lucidPath, {
-                strokeDashoffset: lOffset,
-                duration: 2.2,
-                ease: 'power2.out'
-            });
-            
-            let counter = { val: 0 };
-            gsap.to(counter, {
-                val: lVal,
-                duration: 2,
-                ease: 'power2.out',
-                onUpdate: () => {
-                    lucidValText.innerText = Math.round(counter.val) + '%';
-                }
-            });
+        // Render Subconscious Personality Matrix progress meters and switch profile card
+        if (this.personalityData) {
+            this.renderPersonalityMatrix();
+            this.switchPersonalityProfile(this.personalityData.dominant, true);
         }
         
         // Render theme ambient background overlay color based on mood weather
         const ambient = document.getElementById('ambient-overlay');
-        const moodWeather = this.parsedData.weather.title;
-        
-        if (moodWeather === 'Creative Sunrise') {
-            ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(60, 40, 10, 0.45) 0%, rgba(6, 9, 10, 0.95) 100%)';
-        } else if (moodWeather === 'Stormy Mind') {
-            ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(45, 13, 20, 0.45) 0%, rgba(6, 9, 10, 0.95) 100%)';
-        } else if (moodWeather === 'Calm Ocean') {
-            ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(10, 30, 45, 0.45) 0%, rgba(6, 9, 10, 0.95) 100%)';
-        } else if (moodWeather === 'Electric Tempest') {
-            ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(13, 45, 40, 0.45) 0%, rgba(6, 9, 10, 0.95) 100%)';
-        } else {
-            ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(13, 40, 45, 0.4) 0%, rgba(6, 9, 10, 0.9) 100%)';
+        if (ambient) {
+            this.setAmbientBackgroundToMoodWeather();
         }
     },
     
@@ -348,7 +433,6 @@ const DreamApp = {
             duration: 0.6,
             ease: 'power2.in',
             onComplete: () => {
-                // Ensure proper visibility toggle
                 currentScreen.style.visibility = 'hidden';
             }
         });
@@ -371,16 +455,13 @@ const DreamApp = {
         const leftChevron = document.getElementById('btn-ascend-stage');
         const rightChevron = document.getElementById('btn-descend-stage');
         
-        // Left is previous, Right is next
         leftChevron.disabled = (this.currentScreenIndex === 0);
         rightChevron.disabled = (this.currentScreenIndex === this.screenIds.length - 1);
     },
     
     // Relative chevrons navigation wrapper
     navigate: function(direction) {
-        // Limit navigation if dream is not submitted yet
         if (!this.parsedData && this.currentScreenIndex === 0 && direction === 1) {
-            // Force submit dream on portal if clicking next chevron
             const input = document.getElementById('dream-input').value;
             this.processDreamSubmission(input);
             return;
@@ -391,21 +472,17 @@ const DreamApp = {
     
     // Set active narrative stage card inside screen 6 replayer
     setTimelineStep: function(stepIndex) {
-        // Toggle active dots
         document.querySelectorAll('.timeline-dot').forEach((dot, idx) => {
             if (idx === stepIndex) dot.classList.add('active');
             else dot.classList.remove('active');
         });
         
-        // Scale timeline progress bar widths
         const pct = (stepIndex / 2) * 80;
         document.getElementById('timeline-progress').style.width = pct + '%';
         
-        // Cross fade active cards
         document.querySelectorAll('.narrative-card').forEach((card, idx) => {
             if (idx === stepIndex) {
                 card.style.display = 'flex';
-                // Add soft delay to match dot selection
                 setTimeout(() => card.classList.add('active'), 50);
             } else {
                 card.classList.remove('active');
@@ -413,7 +490,11 @@ const DreamApp = {
             }
         });
         
-        // Update chevrons on replayer HUD
+        // Trigger cinematic camera glide in Three.js
+        if (window.DreamVisualizer3D) {
+            window.DreamVisualizer3D.replayTimelineStage(stepIndex);
+        }
+        
         document.getElementById('btn-prev-timeline').disabled = (stepIndex === 0);
         document.getElementById('btn-next-timeline').disabled = (stepIndex === 2);
     },
@@ -456,7 +537,6 @@ const DreamApp = {
             list.appendChild(item);
         });
         
-        // Plus inject general archetypes interpretation index for depth!
         const extraSymbols = [
             { name: 'Ancient Forest', meaning: 'The Subconscious', desc: 'Journeying into woods signifies diving into the mysterious, unexplored zones of your mind, indicating psychic growth.' },
             { name: 'Sacred Fire', meaning: 'Transformation', desc: 'Represents intense passion, internal anger, or profound transition. Burning old constructs to welcome new paths.' }
@@ -482,58 +562,165 @@ const DreamApp = {
         
         const logs = JSON.parse(localStorage.getItem('dream_visualizer_logs') || '[]');
         
-        // Append new entry
+        // Append new entry with locations, actions, and symbols extracted
         const entry = {
             date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
             snippet: this.parsedData.rawText.substring(0, 42) + (this.parsedData.rawText.length > 42 ? '...' : ''),
             tone: this.parsedData.archetype.name,
             weather: this.parsedData.weather.title,
-            emotions: this.parsedData.emotions
+            emotions: this.parsedData.emotions,
+            locations: this.parsedData.locations,
+            actions: this.parsedData.actions,
+            symbols: this.parsedData.symbols,
+            rawText: this.parsedData.rawText
         };
         
         logs.push(entry);
         localStorage.setItem('dream_visualizer_logs', JSON.stringify(logs));
         
         // Open pattern tracker and reload
-        this.loadPatternTracker();
         this.openModal('pattern-tracker-modal');
+        this.loadPatternTracker();
     },
     
     // Load local logs and render dynamically
     loadPatternTracker: function() {
+        const self = this;
         const logs = JSON.parse(localStorage.getItem('dream_visualizer_logs') || '[]');
         
-        const emptyMsg = document.getElementById('pattern-empty-msg');
+        const searchInput = document.getElementById('journal-search-input');
+        const emotionSelect = document.getElementById('journal-filter-emotion');
+        const symbolSelect = document.getElementById('journal-filter-symbol');
+        
+        const searchVal = searchInput ? searchInput.value.toLowerCase().trim() : '';
+        const emotionFilter = emotionSelect ? emotionSelect.value : 'all';
+        const symbolFilter = symbolSelect ? symbolSelect.value : 'all';
+        
         const container = document.getElementById('historic-dreams-container');
         
-        if (logs.length === 0) {
-            emptyMsg.style.display = 'block';
+        // Helper to check if a log matches filters
+        const filteredLogs = logs.filter(log => {
+            // 1. Keyword search check
+            let matchesSearch = true;
+            if (searchVal) {
+                const rawText = (log.rawText || '').toLowerCase();
+                const snippet = (log.snippet || '').toLowerCase();
+                const tone = (log.tone || '').toLowerCase();
+                const weather = (log.weather || '').toLowerCase();
+                
+                const locationsMatch = log.locations ? log.locations.some(loc => loc.toLowerCase().includes(searchVal)) : false;
+                const actionsMatch = log.actions ? log.actions.some(act => act.toLowerCase().includes(searchVal)) : false;
+                const symbolsMatch = log.symbols ? log.symbols.some(sym => sym.name.toLowerCase().includes(searchVal)) : false;
+                
+                matchesSearch = rawText.includes(searchVal) || 
+                                snippet.includes(searchVal) || 
+                                tone.includes(searchVal) || 
+                                weather.includes(searchVal) || 
+                                locationsMatch || 
+                                actionsMatch || 
+                                symbolsMatch;
+            }
+            
+            // 2. Emotion filter check (score > 15%)
+            let matchesEmotion = true;
+            if (emotionFilter !== 'all') {
+                matchesEmotion = log.emotions && log.emotions[emotionFilter] !== undefined && log.emotions[emotionFilter] > 15;
+            }
+            
+            // 3. Symbol filter check
+            let matchesSymbol = true;
+            if (symbolFilter !== 'all') {
+                // Check if symbols array has matching key
+                const hasSymbolInArray = log.symbols && log.symbols.some(sym => sym.key === symbolFilter);
+                
+                // Fallback: search for keywords of the symbol in rawText
+                let hasSymbolKeywords = false;
+                const parser = window.SubconsciousParser;
+                if (parser && parser.symbolsDict && parser.symbolsDict[symbolFilter]) {
+                    const keywords = parser.symbolsDict[symbolFilter].keywords || [];
+                    const textToSearch = (log.rawText || log.snippet || '').toLowerCase();
+                    hasSymbolKeywords = keywords.some(keyword => textToSearch.includes(keyword));
+                }
+                
+                matchesSymbol = hasSymbolInArray || hasSymbolKeywords;
+            }
+            
+            return matchesSearch && matchesEmotion && matchesSymbol;
+        });
+        
+        // Manage empty messages dynamically
+        const chartWrapper = document.getElementById('pattern-chart-container');
+        if (filteredLogs.length === 0) {
             container.innerHTML = '';
+            if (chartWrapper) {
+                chartWrapper.innerHTML = `
+                    <div class="pattern-empty-state" id="pattern-empty-msg" style="display: block;">
+                        <p>No subconscious signals found matching the current search parameters.</p>
+                    </div>
+                `;
+            }
             return;
         }
         
-        emptyMsg.style.display = 'none';
+        // Clear old list items
         container.innerHTML = '';
         
-        // Populates historical list
-        logs.forEach(log => {
+        // Populates historical list with filtered logs
+        filteredLogs.forEach(log => {
             const entry = document.createElement('div');
             entry.className = 'historic-entry';
+            
+            const originalIndex = logs.indexOf(log);
+            
+            // Format nice tags
+            const toneTag = `<span class="historic-tag tone">${log.tone || 'Neutral'}</span>`;
+            const locTag = log.locations && log.locations[0] ? `<span class="historic-tag weather">${log.locations[0]}</span>` : '';
+            const actTag = log.actions && log.actions[0] ? `<span class="historic-tag">${log.actions[0]}</span>` : '';
+            
+            // Render symbols as badges if available
+            let symbolTags = '';
+            if (log.symbols) {
+                log.symbols.slice(0, 2).forEach(sym => {
+                    symbolTags += `<span class="historic-tag">${sym.name}</span>`;
+                });
+            }
+            
+            const date = log.date || 'Subconscious Date';
+            const rawText = log.rawText || log.snippet;
+            
             entry.innerHTML = `
-                <div class="historic-details">
-                    <span class="historic-date">${log.date}</span>
-                    <p class="historic-snippet">"${log.snippet}"</p>
+                <div class="historic-card-header">
+                    <span class="historic-date">${date}</span>
+                    ${toneTag}
                 </div>
-                <div class="historic-meta">
-                    <span class="historic-tag tone">${log.tone}</span>
-                    <span class="historic-tag weather">${log.weather}</span>
+                <p class="historic-snippet">"${rawText}"</p>
+                <div class="historic-meta-block">
+                    <div class="historic-tags-row">
+                        ${locTag}
+                        ${actTag}
+                        ${symbolTags}
+                    </div>
+                    <button class="btn-reenter-dream">
+                        <span class="reenter-dot"></span>
+                        RE-ENTER
+                    </button>
                 </div>
             `;
+            
+            // Bind click handler specifically to the .btn-reenter-dream button
+            const reenterBtn = entry.querySelector('.btn-reenter-dream');
+            if (reenterBtn) {
+                reenterBtn.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Prevent bubble
+                    self.reenterSubconsciousDream(originalIndex);
+                });
+            }
+            
             container.appendChild(entry);
         });
         
-        // Draw historic wavelength chart (D3 dynamic line plotting!)
-        this.drawPatternWavelengthChart(logs);
+        // Dynamic D3 wavelength sync
+        this.drawPatternWavelengthChart(filteredLogs);
     },
     
     // Dynamic stardust line chart showing mood fluctuations over multiple entries
@@ -634,6 +821,275 @@ const DreamApp = {
             .attr('font-size', '0.55rem')
             .attr('letter-spacing', '0.05em')
             .text('● FEAR WAVELENGTH');
+    },
+
+    // AI STORY NARRATIVE GENRE SWITCHING
+    switchStoryGenre: function(genre) {
+        if (!this.storiesData || !this.storiesData[genre]) return;
+        
+        const self = this;
+        const story = this.storiesData[genre];
+        
+        // Update active tab visual highlight
+        document.querySelectorAll('.story-tab').forEach(tab => {
+            if (tab.getAttribute('data-genre') === genre) tab.classList.add('active');
+            else tab.classList.remove('active');
+        });
+        
+        // Update console data active genre theme
+        const consoleEl = document.querySelector('.story-console');
+        if (consoleEl) {
+            consoleEl.setAttribute('data-active-genre', genre);
+        }
+        
+        const titleEl = document.getElementById('story-display-title');
+        const badgeEl = document.getElementById('story-meta-badge');
+        const footnoteEl = document.getElementById('story-display-footnote');
+        
+        if (titleEl && badgeEl) {
+            if (genre === 'short') {
+                titleEl.innerText = 'Introspective Narrative';
+                badgeEl.innerText = 'Core Psych';
+            } else if (genre === 'horror') {
+                titleEl.innerText = 'Cosmic Dread';
+                badgeEl.innerText = 'The Shadow';
+            } else if (genre === 'fantasy') {
+                titleEl.innerText = 'Mythic Quest';
+                badgeEl.innerText = 'Celestial Portal';
+            } else if (genre === 'scifi') {
+                titleEl.innerText = 'Cyber Diagnostic';
+                badgeEl.innerText = 'Protocol Core';
+            }
+        }
+        
+        if (footnoteEl) {
+            footnoteEl.innerText = story.footnote;
+        }
+        
+        // Render text smoothly with dynamic typewriter scroll reveal
+        const textEl = document.getElementById('story-display-text');
+        if (textEl) {
+            textEl.innerHTML = '';
+            
+            let charIndex = 0;
+            const speed = 6; // character typing interval ms
+            
+            clearInterval(this.storyTypeInterval);
+            
+            function typeChar() {
+                if (charIndex < story.text.length) {
+                    textEl.innerHTML += story.text.charAt(charIndex);
+                    charIndex++;
+                    
+                    const wrapper = document.querySelector('.story-body-wrapper');
+                    if (wrapper) {
+                        wrapper.scrollTop = wrapper.scrollHeight;
+                    }
+                } else {
+                    clearInterval(self.storyTypeInterval);
+                }
+            }
+            
+            this.storyTypeInterval = setInterval(typeChar, speed);
+        }
+        
+        // Dynamic Genre ambient overlay morphing!
+        const ambient = document.getElementById('ambient-overlay');
+        if (ambient) {
+            if (genre === 'horror') {
+                ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(65, 10, 20, 0.55) 0%, rgba(4, 6, 7, 0.98) 100%)';
+            } else if (genre === 'fantasy') {
+                ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(65, 50, 10, 0.45) 0%, rgba(5, 7, 8, 0.96) 100%)';
+            } else if (genre === 'scifi') {
+                ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(10, 45, 55, 0.45) 0%, rgba(4, 6, 8, 0.96) 100%)';
+            } else {
+                this.setAmbientBackgroundToMoodWeather();
+            }
+        }
+    },
+    
+    // Smooth reset back to mood-based lighting ambient overlay
+    setAmbientBackgroundToMoodWeather: function() {
+        if (!this.parsedData) return;
+        const ambient = document.getElementById('ambient-overlay');
+        if (!ambient) return;
+        
+        const moodWeather = this.parsedData.weather.title;
+        if (moodWeather === 'Creative Sunrise') {
+            ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(60, 40, 10, 0.45) 0%, rgba(6, 9, 10, 0.95) 100%)';
+        } else if (moodWeather === 'Stormy Mind') {
+            ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(45, 13, 20, 0.45) 0%, rgba(6, 9, 10, 0.95) 100%)';
+        } else if (moodWeather === 'Calm Ocean') {
+            ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(10, 30, 45, 0.45) 0%, rgba(6, 9, 10, 0.95) 100%)';
+        } else if (moodWeather === 'Electric Tempest') {
+            ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(13, 45, 40, 0.45) 0%, rgba(6, 9, 10, 0.95) 100%)';
+        } else {
+            ambient.style.background = 'radial-gradient(circle at 50% 50%, rgba(13, 40, 45, 0.4) 0%, rgba(6, 9, 10, 0.9) 100%)';
+        }
+    },
+    
+    // Narrative Copy Clipboard operations
+    copyStoryToClipboard: function() {
+        const textEl = document.getElementById('story-display-text');
+        const titleEl = document.getElementById('story-display-title');
+        if (!textEl || !titleEl) return;
+        
+        const fullText = `${titleEl.innerText}\n\n${textEl.innerText}`;
+        navigator.clipboard.writeText(fullText).then(() => {
+            const btn = document.getElementById('btn-copy-story');
+            const origText = btn.querySelector('.btn-text').innerText;
+            btn.querySelector('.btn-text').innerText = 'Copied to Mind!';
+            btn.style.borderColor = 'var(--color-teal-bright)';
+            
+            setTimeout(() => {
+                btn.querySelector('.btn-text').innerText = origText;
+                btn.style.borderColor = '';
+            }, 2000);
+        });
+    },
+    
+    // Matrix recalculation sweeps
+    recalibrateStories: function() {
+        if (!this.parsedData) return;
+        
+        gsap.fromTo('.story-console', 
+            { opacity: 0.3, scale: 0.98 },
+            { opacity: 1, scale: 1, duration: 0.6, ease: 'power2.out' }
+        );
+        
+        this.storiesData = window.DreamStoryGenerator.generateStories(this.parsedData);
+        const activeTab = document.querySelector('.story-tab.active');
+        const genre = activeTab ? activeTab.getAttribute('data-genre') : 'short';
+        this.switchStoryGenre(genre);
+    },
+
+    // PERSONALITY ENGINE MATRIX HUD RENDERING
+    renderPersonalityMatrix: function() {
+        if (!this.personalityData) return;
+        
+        const self = this;
+        const pData = this.personalityData.percentages;
+        
+        for (let p in pData) {
+            const pct = pData[p];
+            const pctText = document.getElementById(`matrix-${p}-pct`);
+            const fillBar = document.getElementById(`matrix-${p}-fill`);
+            
+            if (pctText && fillBar) {
+                pctText.innerText = pct + '%';
+                
+                // Animate progress fill bar width smoothly using GSAP
+                gsap.killTweensOf(fillBar);
+                gsap.to(fillBar, {
+                    width: pct + '%',
+                    duration: 1.8,
+                    ease: 'power3.out'
+                });
+            }
+        }
+    },
+    
+    // Switch Holographic Profile Card elements dynamically
+    switchPersonalityProfile: function(pKey, isInitDominant) {
+        if (!window.DreamPersonalityEngine || !this.personalityData) return;
+        
+        const self = this;
+        const profiles = window.DreamPersonalityEngine.profiles;
+        const profile = profiles[pKey];
+        if (!profile) return;
+        
+        // Update active class on matrix HUD rows
+        document.querySelectorAll('.matrix-row').forEach(row => {
+            if (row.getAttribute('data-personality') === pKey) row.classList.add('active');
+            else row.classList.remove('active');
+        });
+        
+        // Update profile card data attributes for CSS border styling
+        const card = document.getElementById('personality-profile-card');
+        if (card) {
+            card.setAttribute('data-active-profile', pKey);
+        }
+        
+        // Update text labels
+        const mottoEl = document.getElementById('profile-card-motto');
+        const nameEl = document.getElementById('profile-card-name');
+        const descEl = document.getElementById('profile-card-desc');
+        
+        if (mottoEl) mottoEl.innerText = profile.motto;
+        if (nameEl) nameEl.innerText = profile.name;
+        if (descEl) descEl.innerText = profile.desc;
+        
+        // Highlight beacon if this is the dominant profile
+        const beacon = document.getElementById('dominant-beacon');
+        if (beacon) {
+            if (pKey === this.personalityData.dominant) {
+                beacon.style.display = 'inline-block';
+            } else {
+                beacon.style.display = 'none';
+            }
+        }
+        
+        // Update traits
+        const traitsContainer = document.getElementById('profile-card-traits');
+        if (traitsContainer) {
+            traitsContainer.innerHTML = '';
+            profile.traits.forEach(trait => {
+                const badge = document.createElement('span');
+                badge.className = 'trait-badge';
+                badge.innerText = trait;
+                traitsContainer.appendChild(badge);
+            });
+        }
+        
+        // Animate visual element swap using CSS class morphing
+        const visual = document.querySelector('.visual-core');
+        if (visual) {
+            // Remove old visual core classes
+            visual.className = 'visual-core';
+            
+            // Map keys to specific icon styles
+            let iconClass = 'thirdeye';
+            if (pKey === 'explorer') iconClass = 'gyroscope';
+            else if (pKey === 'creator') iconClass = 'particle-swirl';
+            else if (pKey === 'warrior') iconClass = 'vibrating-shield';
+            else if (pKey === 'mystic') iconClass = 'morphing-blob';
+            
+            visual.classList.add(iconClass);
+            
+            // Trigger dynamic GSAP bounce animation on card icon
+            gsap.fromTo(visual, 
+                { scale: 0.2, rotate: -45, opacity: 0 },
+                { scale: 1, rotate: 0, opacity: 1, duration: 0.6, ease: 'back.out(1.5)' }
+            );
+        }
+        
+        // Update Holographic glow color
+        const glow = document.getElementById('personality-glow-field');
+        if (glow) {
+            glow.style.background = `radial-gradient(circle, ${profile.color}25 0%, transparent 60%)`;
+        }
+    },
+    
+    // REENTER A LOGGED HISTORICAL DREAM (SYNAPTIC TIME MACHINE)
+    reenterSubconsciousDream: function(logIdx) {
+        const logs = JSON.parse(localStorage.getItem('dream_visualizer_logs') || '[]');
+        const log = logs[logIdx];
+        if (!log) return;
+        
+        // Retrieve full text or fallback to snippet
+        const textToReload = log.rawText || log.snippet;
+        
+        // Close modal smoothly
+        this.closeModal('pattern-tracker-modal');
+        
+        // Load into textarea
+        const textInput = document.getElementById('dream-input');
+        if (textInput) {
+            textInput.value = textToReload;
+        }
+        
+        // Initiate deconstruction sequence
+        this.processDreamSubmission(textToReload);
     }
 };
 

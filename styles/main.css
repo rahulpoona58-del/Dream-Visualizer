@@ -620,8 +620,8 @@ html, body {
 /* Radial Gauge Rings styling */
 .emotions-radial-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
     margin-bottom: 40px;
 }
 
@@ -631,16 +631,16 @@ html, body {
     backdrop-filter: var(--glass-blur);
     border: 1px solid var(--color-border-glass);
     border-radius: 20px;
-    padding: 24px;
+    padding: 16px;
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
     box-shadow: var(--glass-shadow);
 }
 
 .gauge-ring {
-    width: 70px;
-    height: 70px;
+    width: 54px;
+    height: 54px;
     transform: rotate(-90deg);
 }
 
@@ -670,8 +670,14 @@ html, body {
 .radial-gauge[data-emotion="curiosity"] circle.fg {
     stroke: var(--color-teal-glow);
 }
-.radial-gauge[data-emotion="confusion"] circle.fg {
-    stroke: var(--color-cyan-glow);
+.radial-gauge[data-emotion="sadness"] circle.fg {
+    stroke: #0072ff;
+}
+.radial-gauge[data-emotion="anxiety"] circle.fg {
+    stroke: #ff758c;
+}
+.radial-gauge[data-emotion="wonder"] circle.fg {
+    stroke: var(--color-teal-bright);
 }
 
 .gauge-content {
@@ -1160,47 +1166,162 @@ html, body {
 
 .insights-dashboard-flow {
     display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 40px;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 50px;
+    align-items: stretch;
+    width: 100%;
+}
+
+/* Personality Matrix HUD Console */
+.personality-matrix-hud {
+    display: flex;
+    flex-direction: column;
+    padding: 35px;
+    background: rgba(10, 18, 20, 0.55);
+    border: 1px solid var(--color-border-glass);
+    border-radius: 24px;
+    gap: 15px;
+}
+
+.matrix-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+}
+
+.matrix-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.matrix-row {
+    padding: 14px 20px;
+    background: rgba(255, 255, 255, 0.005);
+    border: 1px solid var(--color-border-glass);
+    border-radius: 16px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: var(--transition-micro);
+}
+
+.matrix-row:hover {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.matrix-row.active {
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.02);
+}
+
+/* Row Active Borders */
+.matrix-row[data-personality="explorer"].active { border-color: rgba(0, 255, 202, 0.4); }
+.matrix-row[data-personality="visionary"].active { border-color: rgba(0, 242, 254, 0.4); }
+.matrix-row[data-personality="creator"].active { border-color: rgba(255, 189, 57, 0.4); }
+.matrix-row[data-personality="warrior"].active { border-color: rgba(255, 94, 126, 0.4); }
+.matrix-row[data-personality="mystic"].active { border-color: rgba(0, 255, 202, 0.4); }
+
+.row-header {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
 }
 
-/* Archetype hologram wrapper */
-.archetype-card-wrapper {
+.personality-row-name {
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text-bright);
+}
+
+.personality-row-percent {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-bright);
+}
+
+.progress-bar-wrapper {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%; /* Animated via GSAP */
+    border-radius: 2px;
+    transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Holographic Profile Card */
+.personality-card-wrapper {
     position: relative;
     perspective: 1000px;
 }
 
-.archetype-card-glow {
+.personality-card-glow {
     position: absolute;
     top: -10%; left: -10%; width: 120%; height: 120%;
     background: radial-gradient(circle, rgba(0, 242, 254, 0.1) 0%, transparent 60%);
     pointer-events: none;
     animation: pulseGlow 4s infinite ease-in-out;
+    transition: background 1s ease;
 }
 
-.archetype-card {
-    background: linear-gradient(135deg, rgba(16, 28, 30, 0.8) 0%, rgba(6, 9, 10, 0.9) 100%);
+.personality-card {
+    background: linear-gradient(135deg, rgba(16, 28, 30, 0.85) 0%, rgba(6, 9, 10, 0.92) 100%);
     border: 1px solid var(--color-border-active);
-    border-radius: 24px;
-    padding: 40px 30px;
-    text-align: center;
-    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 242, 254, 0.05);
+    border-radius: 28px;
+    padding: 35px;
+    height: 100%;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(0, 242, 254, 0.05);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    text-align: center;
+    gap: 15px;
+    transition: border-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.arch-tag {
+.profile-header-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.profile-card-tag {
     font-family: var(--font-code);
     font-size: 0.65rem;
     text-transform: uppercase;
     letter-spacing: 0.25em;
     color: var(--color-teal-bright);
+    transition: color 0.8s ease;
 }
 
-.arch-name {
+.dominant-beacon-indicator {
+    font-family: var(--font-code);
+    font-size: 0.55rem;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: rgba(0, 242, 254, 0.1);
+    border: 1px solid var(--color-teal-glow);
+    color: var(--color-teal-glow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.profile-card-name {
     font-family: var(--font-heading);
     font-size: 2.2rem;
     font-weight: 800;
@@ -1208,109 +1329,159 @@ html, body {
     letter-spacing: -0.01em;
 }
 
-.arch-visual-container {
-    width: 140px;
-    height: 140px;
+.profile-visual-container {
+    width: 130px;
+    height: 130px;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
+    margin: 10px 0;
 }
 
-.arch-neon-sphere {
+.hologram-visual-field {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.visual-core {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-cinematic);
+}
+
+/* 1. Visionary: Pulsing Third Eye Aura */
+.visual-core.thirdeye {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #00f2fe 0%, rgba(0, 242, 254, 0.3) 60%, transparent 100%);
+    box-shadow: 0 0 35px rgba(0, 242, 254, 0.6), inset 0 0 20px #fff;
+    animation: floatAnimation 4s infinite ease-in-out, pulseEye 2s infinite ease-in-out;
+}
+
+@keyframes pulseEye {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 45px rgba(0, 242, 254, 0.9), inset 0 0 25px #fff; }
+}
+
+/* 2. Explorer: Rotating Gyroscope */
+.visual-core.gyroscope {
     width: 70px;
     height: 70px;
+    border: 2px dashed #00ffca;
     border-radius: 50%;
-    background: radial-gradient(circle, var(--color-teal-bright) 0%, rgba(0, 242, 254, 0.3) 60%, transparent 100%);
-    box-shadow: 0 0 40px var(--color-teal-glow), inset 0 0 20px #fff;
-    animation: floatAnimation 5s infinite ease-in-out;
+    animation: floatAnimation 4s infinite ease-in-out, spinGyro 6s infinite linear;
 }
 
-.arch-desc {
-    font-size: 0.85rem;
+.visual-core.gyroscope::before {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    animation: spinGyroReverse 4s infinite linear;
+}
+
+@keyframes spinGyro {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes spinGyroReverse {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* 3. Creator: Pulsing Golden Swirl */
+.visual-core.particle-swirl {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffbd39 0%, rgba(255, 189, 57, 0.4) 60%, transparent 100%);
+    box-shadow: 0 0 40px rgba(255, 189, 57, 0.7), inset 0 0 15px #fff;
+    animation: floatAnimation 4s infinite ease-in-out, swirlSparks 3s infinite ease-in-out;
+}
+
+@keyframes swirlSparks {
+    0%, 100% { transform: scale(0.9) rotate(0deg); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+    50% { transform: scale(1.1) rotate(180deg); border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%; }
+}
+
+/* 4. Warrior: Vibrating Geometric Shield */
+.visual-core.vibrating-shield {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #ff5e7e 0%, rgba(255, 94, 126, 0.2) 100%);
+    border: 2px solid #fff;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    animation: floatAnimation 4s infinite ease-in-out, vibrateShield 0.15s infinite linear;
+}
+
+@keyframes vibrateShield {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(1px, -1px) scale(0.99); }
+    100% { transform: translate(-1px, 1px) scale(1); }
+}
+
+/* 5. Mystic: Morphing Liquid Blob */
+.visual-core.morphing-blob {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(45deg, #00ffca, #0072ff);
+    box-shadow: 0 0 35px rgba(0, 255, 202, 0.6);
+    animation: floatAnimation 4s infinite ease-in-out, morphBlob 6s infinite ease-in-out;
+}
+
+@keyframes morphBlob {
+    0%, 100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; transform: scale(1); }
+    33% { border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%; transform: scale(1.08) rotate(45deg); }
+    66% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%; transform: scale(0.95) rotate(-45deg); }
+}
+
+.profile-card-desc {
+    font-size: 0.9rem;
     font-weight: 300;
     line-height: 1.6;
     color: var(--color-text-muted);
+    min-height: 70px;
 }
 
-.insights-stats-block {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+.profile-meta-row {
+    width: 100%;
+    margin-top: 5px;
 }
 
-.insight-stat-card {
-    padding: 30px;
-    height: 180px;
+.traits-container {
     display: flex;
-    flex-direction: column;
     justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
-.stat-main-title {
-    font-family: var(--font-heading);
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--color-text-bright);
-}
-
-.card-body-text {
-    font-size: 0.85rem;
-    font-weight: 300;
-    line-height: 1.5;
-    color: var(--color-text-muted);
-}
-
-/* Lucid Awareness Ring */
-.lucid-gauge-wrapper {
-    position: relative;
-    width: 90px;
-    height: 90px;
-    margin: 0 auto 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.lucid-ring {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    transform: rotate(-90deg);
-}
-
-.lucid-ring circle {
-    fill: none;
-    stroke-width: 5;
-}
-
-.lucid-ring circle.bg {
-    stroke: rgba(255, 255, 255, 0.05);
-}
-
-.lucid-ring circle.fg {
-    stroke: var(--color-teal-glow);
-    stroke-linecap: round;
-    stroke-dasharray: 251.2;
-    stroke-dashoffset: 251.2;
-    transition: stroke-dashoffset 2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.lucid-value {
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-text-bright);
-}
-
-.lucid-label {
+.trait-badge {
     font-family: var(--font-code);
-    font-size: 0.65rem;
+    font-size: 0.6rem;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.1em;
+    padding: 5px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--color-border-glass);
+    border-radius: 12px;
     color: var(--color-text-muted);
-    text-align: center;
 }
+
+/* Active Border Color Mappings for Holographic Profiles */
+.personality-card[data-active-profile="explorer"] { border-color: rgba(0, 255, 202, 0.4); box-shadow: 0 40px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(0, 255, 202, 0.08); }
+.personality-card[data-active-profile="visionary"] { border-color: rgba(0, 242, 254, 0.4); box-shadow: 0 40px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(0, 242, 254, 0.08); }
+.personality-card[data-active-profile="creator"] { border-color: rgba(255, 189, 57, 0.4); box-shadow: 0 40px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(255, 189, 57, 0.08); }
+.personality-card[data-active-profile="warrior"] { border-color: rgba(255, 94, 126, 0.4); box-shadow: 0 40px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(255, 94, 126, 0.08); }
+.personality-card[data-active-profile="mystic"] { border-color: rgba(0, 255, 202, 0.4); box-shadow: 0 40px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(0, 255, 202, 0.08); }
 
 .insights-action-tray {
     display: flex;
@@ -1574,6 +1745,385 @@ html, body {
     50% { opacity: 1; }
 }
 
+
+/* ==========================================================================
+   SCREEN 8: AI DREAM STORY GENERATOR
+   ========================================================================== */
+.story-container {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    text-align: center;
+}
+
+.story-summary {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+}
+
+.story-tabs-wrapper {
+    display: flex;
+    gap: 12px;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--color-border-glass);
+    border-radius: 40px;
+    backdrop-filter: var(--glass-blur);
+}
+
+.story-tab {
+    position: relative;
+    padding: 10px 24px;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    color: var(--color-text-muted);
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 30px;
+    transition: var(--transition-micro);
+}
+
+.story-tab:hover {
+    color: var(--color-text-bright);
+}
+
+.story-tab.active {
+    color: #06090a;
+    font-weight: 600;
+    background: var(--color-teal-glow);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+}
+
+/* Custom Active Colors for Genre Tabs */
+.story-tab[data-genre="horror"].active {
+    background: var(--color-rose-glow);
+    box-shadow: 0 0 15px rgba(255, 94, 126, 0.3);
+}
+.story-tab[data-genre="fantasy"].active {
+    background: var(--color-gold-glow);
+    box-shadow: 0 0 15px rgba(255, 189, 57, 0.3);
+}
+.story-tab[data-genre="scifi"].active {
+    background: var(--color-cyan-glow);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+.story-console {
+    width: 100%;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    padding: 35px;
+    text-align: left;
+    gap: 20px;
+    backdrop-filter: var(--glass-blur);
+    border-radius: 24px;
+    border: 1px solid var(--color-border-glass);
+    background: rgba(10, 18, 20, 0.65);
+    box-shadow: var(--glass-shadow);
+}
+
+.story-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border-glass);
+    padding-bottom: 15px;
+}
+
+.story-genre-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-text-bright);
+    transition: var(--transition-micro);
+}
+
+.story-meta-badge {
+    font-family: var(--font-code);
+    font-size: 0.6rem;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: rgba(0, 242, 254, 0.08);
+    border: 1px solid var(--color-border-active);
+    color: var(--color-teal-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: var(--transition-micro);
+}
+
+.story-body-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.story-text-body {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--color-text-bright);
+    white-space: pre-wrap;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+.story-footer {
+    border-top: 1px solid var(--color-border-glass);
+    padding-top: 15px;
+}
+
+.story-footnote {
+    font-family: var(--font-code);
+    font-size: 0.65rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+.story-action-tray {
+    display: flex;
+    gap: 16px;
+}
+
+/* Genre Theme Borders on the console */
+.story-console[data-active-genre="horror"] {
+    border-color: rgba(255, 94, 126, 0.2);
+}
+.story-console[data-active-genre="horror"] .story-meta-badge {
+    background: rgba(255, 94, 126, 0.08);
+    border-color: rgba(255, 94, 126, 0.3);
+    color: #ff758c;
+}
+.story-console[data-active-genre="fantasy"] {
+    border-color: rgba(255, 189, 57, 0.2);
+}
+.story-console[data-active-genre="fantasy"] .story-meta-badge {
+    background: rgba(255, 189, 57, 0.08);
+    border-color: rgba(255, 189, 57, 0.3);
+    color: var(--color-gold-glow);
+}
+.story-console[data-active-genre="scifi"] {
+    border-color: rgba(0, 229, 255, 0.2);
+}
+.story-console[data-active-genre="scifi"] .story-meta-badge {
+    background: rgba(0, 229, 255, 0.08);
+    border-color: rgba(0, 229, 255, 0.3);
+    color: var(--color-cyan-glow);
+}
+
+
+/* ==========================================================================
+   DREAM JOURNAL & TIMELINE CONSOLE
+   ========================================================================== */
+.dream-journal-modal {
+    max-width: 800px;
+    width: 95%;
+    max-height: 90%;
+    gap: 15px;
+}
+
+.journal-controls-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.journal-search-border {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    background: rgba(6, 12, 14, 0.4);
+    padding: 1px;
+}
+
+.journal-search-border::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 14px;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--color-border-glass), rgba(0, 242, 254, 0.15));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: var(--transition-micro);
+}
+
+.journal-search-border:focus-within::before {
+    background: linear-gradient(135deg, var(--color-teal-glow), var(--color-teal-bright));
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+}
+
+#journal-search-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-text-bright);
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    padding: 12px 18px;
+}
+
+#journal-search-input::placeholder {
+    color: rgba(139, 159, 165, 0.35);
+}
+
+.journal-filters-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+}
+
+.journal-select {
+    background: rgba(10, 18, 20, 0.6);
+    border: 1px solid var(--color-border-glass);
+    border-radius: 12px;
+    color: var(--color-text-muted);
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 10px 16px;
+    outline: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    backdrop-filter: var(--glass-blur);
+    transition: var(--transition-micro);
+}
+
+.journal-select:hover,
+.journal-select:focus {
+    border-color: rgba(0, 242, 254, 0.3);
+    color: var(--color-text-bright);
+}
+
+.journal-select option {
+    background: #0b1114;
+    color: var(--color-text-bright);
+    padding: 10px;
+}
+
+/* Historic Log Cards Enhancements */
+.historic-entry {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    cursor: pointer;
+    transition: var(--transition-micro);
+}
+
+.historic-entry:hover {
+    border-color: var(--color-border-active);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.historic-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.historic-snippet {
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--color-text-bright);
+}
+
+.historic-meta-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed var(--color-border-glass);
+    padding-top: 12px;
+    margin-top: 4px;
+}
+
+.historic-tags-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.historic-tag {
+    font-family: var(--font-code);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--color-border-glass);
+    color: var(--color-text-muted);
+}
+
+.historic-tag.tone {
+    background: rgba(0, 242, 254, 0.05);
+    border-color: rgba(0, 242, 254, 0.2);
+    color: var(--color-teal-bright);
+}
+
+.btn-reenter-dream {
+    position: relative;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: rgba(0, 255, 202, 0.05);
+    border: 1px solid rgba(0, 255, 202, 0.2);
+    color: var(--color-teal-bright);
+    font-family: var(--font-code);
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-micro);
+}
+
+.btn-reenter-dream:hover {
+    background: var(--color-teal-bright);
+    color: #06090a;
+    box-shadow: 0 0 15px rgba(0, 255, 202, 0.35);
+}
+
+.reenter-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-teal-bright);
+    box-shadow: 0 0 8px var(--color-teal-bright);
+}
+
+.btn-reenter-dream:hover .reenter-dot {
+    background: #06090a;
+    box-shadow: none;
+}
+
+/* Suggestions panel tweaks */
+.tag-suggestion.variant-journal:hover {
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+    transform: translateY(-1px);
+}
+
 /* Responsive adjustments */
 @media (max-width: 992px) {
     .analysis-grid {
@@ -1736,5 +2286,75 @@ html, body {
     .modal-card {
         padding: 24px;
         max-height: 90%;
+    }
+    
+    /* Screen 8 Mobile overrides */
+    .story-tabs-wrapper {
+        flex-direction: column;
+        width: 100%;
+        border-radius: 20px;
+        gap: 4px;
+    }
+    .story-tab {
+        width: 100%;
+        padding: 8px 16px;
+    }
+    .story-console {
+        height: 400px;
+        padding: 20px;
+    }
+    .story-genre-title {
+        font-size: 1.1rem;
+    }
+    .story-text-body {
+        font-size: 0.85rem;
+    }
+    
+    /* Screen 7 Mobile Overrides */
+    .personality-matrix-hud {
+        padding: 20px;
+    }
+    .matrix-row {
+        padding: 10px 14px;
+        gap: 6px;
+    }
+    .personality-row-name {
+        font-size: 0.85rem;
+    }
+    .personality-card {
+        padding: 24px;
+    }
+    .profile-card-name {
+        font-size: 1.8rem;
+    }
+    .profile-visual-container {
+        width: 100px;
+        height: 100px;
+        margin: 5px 0;
+    }
+    .visual-core.thirdeye { width: 45px; height: 45px; }
+    .visual-core.gyroscope { width: 55px; height: 55px; }
+    .visual-core.particle-swirl { width: 40px; height: 40px; }
+    .visual-core.vibrating-shield { width: 45px; height: 45px; }
+    .visual-core.morphing-blob { width: 45px; height: 45px; }
+    .profile-card-desc {
+        font-size: 0.8rem;
+        min-height: auto;
+    }
+    
+    /* Screen 9 Journal Mobile overrides */
+    .journal-filters-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .historic-meta-block {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    .btn-reenter-dream {
+        align-self: flex-start;
+        width: 100%;
+        justify-content: center;
     }
 }

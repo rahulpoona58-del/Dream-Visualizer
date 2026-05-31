@@ -85,12 +85,38 @@ const SubconsciousParser = {
         }
     },
 
+    // Location Dictionaries
+    locationsDict: {
+        city: { keywords: ['city', 'metropolis', 'streets', 'skyscraper', 'tower', 'alley'], name: 'Sprawling Metropolis' },
+        forest: { keywords: ['forest', 'woods', 'jungle', 'trees', 'grove'], name: 'Ancient Forest' },
+        ocean: { keywords: ['ocean', 'sea', 'water', 'beach', 'coast', 'shore', 'waves'], name: 'Deep Sea' },
+        library: { keywords: ['library', 'archives', 'books', 'bookshelves', 'study'], name: 'Infinite Library' },
+        maze: { keywords: ['maze', 'labyrinth', 'hedges', 'corridors'], name: 'Subconscious Labyrinth' },
+        space: { keywords: ['space', 'galaxy', 'stars', 'nebula', 'void', 'cosmic'], name: 'Cosmic Void' },
+        house: { keywords: ['house', 'mansion', 'bedroom', 'hallway', 'basement', 'home'], name: 'Forgotten Manor' },
+        mountain: { keywords: ['mountain', 'peak', 'cliff', 'summit', 'hills'], name: 'Snowy Peak' },
+        cave: { keywords: ['cave', 'cavern', 'tunnel', 'underground'], name: 'Dark Cavern' }
+    },
+
+    // Action Dictionaries
+    actionsDict: {
+        flying: { keywords: ['flying', 'fly', 'soar', 'soaring', 'floating', 'levitating'], name: 'Aerial Levitation' },
+        swimming: { keywords: ['swimming', 'swim', 'diving', 'drowning', 'submerged'], name: 'Aquatic Submersion' },
+        running: { keywords: ['running', 'run', 'escaping', 'fleeing', 'sprinting', 'chase', 'chased'], name: 'Rapid Flight' },
+        falling: { keywords: ['falling', 'fall', 'dropping', 'dropped', 'gravity'], name: 'Gravitational Fall' },
+        searching: { keywords: ['searching', 'search', 'exploring', 'explores', 'looking', 'finding', 'seeking'], name: 'Analytical Search' },
+        building: { keywords: ['building', 'creating', 'crafting', 'making', 'assembling'], name: 'Subconscious Genesis' },
+        fighting: { keywords: ['fighting', 'combat', 'war', 'defending', 'clashing', 'struggle'], name: 'Active Confrontation' }
+    },
+
     // Emotion Keyword Maps
     emotionKeywords: {
-        joy: ['fly', 'laugh', 'happy', 'smile', 'golden', 'beautiful', 'glorious', 'singing', 'soaring', 'peaceful', 'calm', 'warm', 'love', 'friends', 'joy', 'delight', 'heaven', 'shining'],
-        fear: ['chase', 'run', 'monster', 'ghost', 'dark', 'scared', 'afraid', 'terrified', 'drown', 'hide', 'shadow', 'scream', 'panic', 'hollow', 'creepy', 'nightmare', 'teeth', 'blood', 'cold'],
-        curiosity: ['explore', 'find', 'discover', 'door', 'key', 'search', 'mystery', 'strange', 'unknown', 'infinite', 'look', 'portal', 'library', 'solve', 'wonder', 'stars', 'cosmic', 'seek'],
-        confusion: ['lost', 'maze', 'fog', 'blurry', 'forget', 'where', 'weird', 'loop', 'endless', 'unable', 'stuck', 'strange', 'clock', 'dizzy', 'whisper', 'shadowy', 'mist']
+        joy: ['happy', 'smile', 'glorious', 'singing', 'soaring', 'peaceful', 'calm', 'warm', 'friends', 'joy', 'delight', 'laugh', 'glowing', 'heaven'],
+        fear: ['chase', 'run', 'monster', 'ghost', 'dark', 'scared', 'afraid', 'terrified', 'panic', 'hollow', 'creepy', 'nightmare', 'screaming', 'cold'],
+        curiosity: ['explore', 'find', 'discover', 'door', 'key', 'search', 'mystery', 'unknown', 'look', 'portal', 'library', 'solve', 'seek', 'investigate'],
+        sadness: ['cry', 'crying', 'sad', 'weep', 'weeping', 'alone', 'empty', 'lost', 'tears', 'grief', 'melancholy', 'darkness', 'hollow', 'deserted', 'gray'],
+        anxiety: ['late', 'test', 'exam', 'naked', 'crowd', 'fall', 'falling', 'fail', 'pressure', 'heavy', 'stress', 'shaking', 'cannot', 'trapped', 'alert', 'time', 'clock'],
+        wonder: ['moon', 'stars', 'galaxy', 'space', 'infinite', 'cosmic', 'nebula', 'magic', 'wonder', 'celestial', 'beautiful', 'glowing', 'crystal', 'shining', 'breathless']
     },
 
     // Archetype Triggers
@@ -99,7 +125,8 @@ const SubconsciousParser = {
         creator: { keywords: ['build', 'craft', 'dream', 'design', 'write', 'music', 'light', 'golden', 'sculpt', 'art', 'canvas'], label: 'The Creator', desc: 'Driven by imaginative expression, your mind thrives on forging beautiful new realities from internal chaos.' },
         warrior: { keywords: ['fight', 'weapon', 'shield', 'defeat', 'chase', 'dark', 'storm', 'fire', 'conquer', 'protect', 'defend'], label: 'The Warrior', desc: 'Driven by strength and protection, you directly confront internal shadows and shield your psychic core.' },
         seeker: { keywords: ['lost', 'find', 'search', 'code', 'book', 'key', 'clock', 'library', 'door', 'riddle', 'question'], label: 'The Seeker', desc: 'Driven by deep truth, you search through repositories of memory to unlock the ultimate keys to your identity.' },
-        visionary: { keywords: ['moon', 'portal', 'galaxy', 'space', 'divine', 'magic', 'oracle', 'third eye', 'cosmic', 'nebula', 'crystal'], label: 'The Visionary', desc: 'Driven by spiritual intuition, you transcend material logic to observe the cosmic rhythms of deep reality.' }
+        visionary: { keywords: ['moon', 'portal', 'galaxy', 'space', 'divine', 'magic', 'oracle', 'third eye', 'cosmic', 'nebula', 'crystal'], label: 'The Visionary', desc: 'Driven by spiritual intuition, you transcend material logic to observe the cosmic rhythms of deep reality.' },
+        mystic: { keywords: ['spirit', 'divine', 'mystic', 'ritual', 'altar', 'meditate', 'silence', 'liquid', 'sacred', 'peace', 'glow', 'glowing'], label: 'The Mystic', desc: 'Driven by spiritual unity with the infinite, you dissolve conscious boundaries into liquid stardust to merge with the source.' }
     },
 
     // Main Parse Function
@@ -111,8 +138,8 @@ const SubconsciousParser = {
         const normalizedText = text.toLowerCase();
 
         // 1. Calculate Emotions
-        let emotionScores = { joy: 5, fear: 5, curiosity: 5, confusion: 5 }; // Base weights
-        let totalMatches = 20;
+        let emotionScores = { joy: 5, fear: 5, curiosity: 5, sadness: 5, anxiety: 5, wonder: 5 }; // Base weights
+        let totalMatches = 30;
 
         for (let emotion in this.emotionKeywords) {
             this.emotionKeywords[emotion].forEach(word => {
@@ -150,7 +177,6 @@ const SubconsciousParser = {
             }
         }
 
-        // Ensure we always have at least 3 symbols for the graphs and visualizations
         const defaultSymbols = [
             { key: 'flight', name: 'Flight', meaning: 'Liberation', interpretation: this.symbolsDict.flight.interpretation },
             { key: 'moon', name: 'The Moon', meaning: 'Intuition', interpretation: this.symbolsDict.moon.interpretation },
@@ -160,7 +186,6 @@ const SubconsciousParser = {
         ];
 
         while (activeSymbols.length < 3) {
-            // Fill with unique defaults not already in activeSymbols
             let nextDefault = defaultSymbols.find(d => !activeSymbols.some(a => a.key === d.key));
             if (nextDefault) {
                 activeSymbols.push(nextDefault);
@@ -169,8 +194,38 @@ const SubconsciousParser = {
             }
         }
 
-        // 3. Classify Archetype
-        let archetypeScores = { explorer: 0, creator: 0, warrior: 0, seeker: 0, visionary: 0 };
+        // 3. Extract Locations
+        let activeLocations = [];
+        for (let locKey in this.locationsDict) {
+            let matched = false;
+            this.locationsDict[locKey].keywords.forEach(word => {
+                if (normalizedText.includes(word)) matched = true;
+            });
+            if (matched) {
+                activeLocations.push(this.locationsDict[locKey].name);
+            }
+        }
+        if (activeLocations.length === 0) {
+            activeLocations.push('Subconscious Ether');
+        }
+
+        // 4. Extract Actions
+        let activeActions = [];
+        for (let actKey in this.actionsDict) {
+            let matched = false;
+            this.actionsDict[actKey].keywords.forEach(word => {
+                if (normalizedText.includes(word)) matched = true;
+            });
+            if (matched) {
+                activeActions.push(this.actionsDict[actKey].name);
+            }
+        }
+        if (activeActions.length === 0) {
+            activeActions.push('Introspective Observation');
+        }
+
+        // 5. Classify Archetype
+        let archetypeScores = { explorer: 0, creator: 0, warrior: 0, seeker: 0, visionary: 0, mystic: 0 };
         for (let arch in this.archetypeWeights) {
             this.archetypeWeights[arch].keywords.forEach(word => {
                 const regex = new RegExp(word, 'g');
@@ -179,8 +234,7 @@ const SubconsciousParser = {
             });
         }
 
-        // Find max archetype
-        let dominantArchKey = 'visionary'; // Default
+        let dominantArchKey = 'visionary';
         let maxScore = -1;
         for (let arch in archetypeScores) {
             if (archetypeScores[arch] > maxScore) {
@@ -189,12 +243,12 @@ const SubconsciousParser = {
             }
         }
 
-        // Fallback: If no score, align with dominant emotion
         if (maxScore === 0) {
-            if (finalEmotions.fear > 30) dominantArchKey = 'warrior';
-            else if (finalEmotions.curiosity > 30) dominantArchKey = 'explorer';
-            else if (finalEmotions.joy > 30) dominantArchKey = 'creator';
-            else if (finalEmotions.confusion > 30) dominantArchKey = 'seeker';
+            if (finalEmotions.fear > 25) dominantArchKey = 'warrior';
+            else if (finalEmotions.curiosity > 25) dominantArchKey = 'explorer';
+            else if (finalEmotions.joy > 25) dominantArchKey = 'creator';
+            else if (finalEmotions.wonder > 25) dominantArchKey = 'mystic';
+            else if (finalEmotions.sadness > 25) dominantArchKey = 'seeker';
         }
 
         const dominantArchetype = {
@@ -203,7 +257,7 @@ const SubconsciousParser = {
             desc: this.archetypeWeights[dominantArchKey].desc
         };
 
-        // 4. Lucid Dream Probability
+        // 6. Lucid Dream Probability
         const lucidKeywords = ['lucid', 'realized', 'woke up', 'controlled', 'knew', 'awareness', 'consciousness', 'observing', 'conscious', 'dreaming'];
         let lucidMatches = 0;
         lucidKeywords.forEach(word => {
@@ -211,7 +265,7 @@ const SubconsciousParser = {
         });
         let lucidProbability = Math.min(95, 10 + (lucidMatches * 25));
 
-        // 5. Dream Mood Weather
+        // 7. Dream Mood Weather
         let dominantEmotion = 'curiosity';
         let maxEmotionScore = -1;
         for (let em in finalEmotions) {
@@ -226,16 +280,13 @@ const SubconsciousParser = {
             moodWeather = { title: 'Creative Sunrise', desc: 'Bright emotional alignment. Your mind reveals powerful creative sparks and warm spiritual clarity.' };
         } else if (dominantEmotion === 'fear') {
             moodWeather = { title: 'Stormy Mind', desc: 'Dense structural turbulence. Heavy emotional forces indicate active fears seeking direct confrontation.' };
-        } else if (dominantEmotion === 'confusion') {
-            moodWeather = { title: 'Ethereal Mist', desc: 'Your subconscious drifts through foggy, mysterious horizons with deep spiritual curiosity.' };
+        } else if (dominantEmotion === 'anxiety') {
+            moodWeather = { title: 'Electric Tempest', desc: 'High electrical storm activity. Rapid thought changes and hyperactive, pulsing subconscious currents.' };
         } else if (normalizedText.includes('water') || normalizedText.includes('ocean')) {
             moodWeather = { title: 'Calm Ocean', desc: 'Deep emotional waters. A sense of absolute spiritual trust and tranquil introspection.' };
-        } else if (finalEmotions.fear > 25 && finalEmotions.confusion > 25) {
-            moodWeather = { title: 'Electric Tempest', desc: 'High electrical storm activity. Rapid thought changes and hyperactive, pulsing subconscious currents.' };
         }
 
-        // 6. Chronological Narrative Arc (Beginning, Middle, End)
-        // Clean sentences
+        // 8. Chronological Narrative Arc (Beginning, Middle, End)
         let sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 0);
         if (sentences.length === 0) {
             sentences = ["I was entering a deep subconscious space.", "A sequence of visual constructs emerged.", "I returned slowly back to the waking world."];
@@ -246,7 +297,6 @@ const SubconsciousParser = {
         let end = "";
 
         if (sentences.length >= 3) {
-            // Dynamic allocation
             let sliceSize = Math.floor(sentences.length / 3);
             beginning = sentences.slice(0, sliceSize).join(". ") + ".";
             middle = sentences.slice(sliceSize, sliceSize * 2).join(". ") + ".";
@@ -256,7 +306,6 @@ const SubconsciousParser = {
             middle = "Your subconscious makes a sudden shift, bridging key dream coordinates.";
             end = sentences[1] + ".";
         } else {
-            // 1 sentence: split by comma or simulate
             let words = sentences[0].split(' ');
             let wordThird = Math.floor(words.length / 3);
             beginning = words.slice(0, wordThird).join(' ') + "...";
@@ -270,12 +319,14 @@ const SubconsciousParser = {
             { title: 'The Synaptic Synthesis', desc: end }
         ];
 
-        // 7. General Insight Summary Text
-        let insightSummary = `Your dream suggests a deep exploration of ${activeSymbols[0].name.toLowerCase()} (${activeSymbols[0].meaning.toLowerCase()}), heavily guided by waves of ${dominantEmotion} and reflecting the spirit of ${dominantArchetype.name}.`;
+        // 9. General Insight Summary Text
+        let insightSummary = `Your dream suggests a deep exploration of ${activeSymbols[0].name.toLowerCase()} (${activeSymbols[0].meaning.toLowerCase()}) within a ${activeLocations[0].toLowerCase()}, heavily guided by ${dominantEmotion} during ${activeActions[0].toLowerCase()}.`;
 
         return {
             emotions: finalEmotions,
             symbols: activeSymbols,
+            locations: activeLocations,
+            actions: activeActions,
             archetype: dominantArchetype,
             lucidProbability: lucidProbability,
             weather: moodWeather,
